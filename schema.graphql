@@ -1,0 +1,47 @@
+# schema.graphql - Corrected version
+
+# Mutable entity (gets updated when charges are added)
+type Session @entity(immutable: false) {
+  id: Bytes!
+  owner: Bytes!
+  capUsd: BigInt!
+  spentUsd: BigInt!
+  expiry: BigInt!
+  open: Boolean!
+  openedAt: BigInt!
+  closedAt: BigInt
+  totalTransactions: Int!
+}
+
+# Immutable entities (never change after creation)
+type SessionOpened @entity(immutable: true) {
+  id: Bytes!
+  sessionId: Bytes!
+  owner: Bytes!
+  capUsd: BigInt!
+  expiry: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type SessionClosed @entity(immutable: true) {
+  id: Bytes!
+  sessionId: Bytes!
+  totalUsd: BigInt!
+  token: Bytes!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type SessionCharge @entity(immutable: true) {
+  id: Bytes!
+  sessionId: Bytes!
+  txHash: Bytes!
+  chainId: Int!
+  quotedUsd: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
